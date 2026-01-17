@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Blockchain Demo";
+    var blockchain = ViewBag.Blockchain;
+}
+
+<h2 class="mb-4 text-primary">Simple Blockchain Demo</h2>
+
+<div class="alert @(ViewBag.IsValid ? "alert-success" : "alert-danger")">
+    <strong>Blockchain Status:</strong>
+    @(ViewBag.IsValid ? "Valid" : "Invalid")
+</div>
+
+@foreach (var block in blockchain.Chain)
+{
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <strong>Block #@block.Index</strong>
+        </div>
+
+        <div class="card-body">
+            <p><strong>Timestamp:</strong> @block.TimeStamp</p>
+            <p><strong>Hash:</strong></p>
+            <code class="d-block text-break">@block.Hash</code>
+
+            <p class="mt-2"><strong>Previous Hash:</strong></p>
+            <code class="d-block text-break">@block.PreviousHash</code>
+
+            <p class="mt-2"><strong>Nonce:</strong> @block.Nonce</p>
+
+            <hr />
+            <h6>Transactions</h6>
+
+            @if (block.Transactions.Count == 0)
+            {
+                <p class="text-muted">No transactions in this block.</p>
+            }
+            else
+            {
+                <ul class="list-group">
+                    @foreach (var tx in block.Transactions)
+                    {
+                        <li class="list-group-item">
+                            <strong>From:</strong> @tx.FromAddress ??
+                            <strong>To:</strong> @tx.ToAddress |
+                            <strong>Amount:</strong> @tx.Amount
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+}
