@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.36811.4 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlockchainDemo", "BlockchainDemo\BlockchainDemo.csproj", "{0313B9D2-B971-4203-B894-AFF59E6F044F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlockchainDemo.Tests", "BlockchainDemo.Tests\BlockchainDemo.Tests.csproj", "{C92726EE-F4C4-4219-892D-EE3E5D22F2ED}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{0313B9D2-B971-4203-B894-AFF59E6F044F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0313B9D2-B971-4203-B894-AFF59E6F044F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0313B9D2-B971-4203-B894-AFF59E6F044F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C92726EE-F4C4-4219-892D-EE3E5D22F2ED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C92726EE-F4C4-4219-892D-EE3E5D22F2ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C92726EE-F4C4-4219-892D-EE3E5D22F2ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C92726EE-F4C4-4219-892D-EE3E5D22F2ED}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
