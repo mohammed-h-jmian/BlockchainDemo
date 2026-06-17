@@ -1,24 +1,25 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using BlockchainDemo.Models;
+using Microsoft.AspNetCore.Mvc;
+using BlockchainDemo.Services;
 
 namespace BlockchainDemo.Controllers
 {
 	public class BlockchainController : Controller
 	{
+		private readonly IBlockchainService _blockchainService;
+
+		public BlockchainController(IBlockchainService blockchainService)
+		{
+			_blockchainService = blockchainService;
+		}
+
 		public IActionResult Index()
 		{
-			Blockchain coin = new Blockchain();
+			_blockchainService.CreateTransaction("Hassan", "Mohammed", 20);
+			_blockchainService.CreateTransaction("Mohammed", "Khalid", 6);
+			_blockchainService.MinePendingTransactions("Miner1");
 
-			coin.CreateTransaction(new Transaction("Hassan", "Mohammed", 20));
-			coin.CreateTransaction(new Transaction("Mohammed", "Khalid", 6));
-			coin.MinePendingTransactions("Miner1");
-
-			//coin.Chain[1].Transactions[0].Amount = 1000;
-
-			//coin.Chain[1].Hash = coin.Chain[1].CalculateHash();
-
-			ViewBag.IsValid = coin.IsChainValid();
-			ViewBag.Blockchain = coin;
+			ViewBag.IsValid = _blockchainService.IsChainValid();
+			ViewBag.Blockchain = _blockchainService.Chain;
 
 			return View();
 		}
