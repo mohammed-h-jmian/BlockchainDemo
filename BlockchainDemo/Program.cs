@@ -1,7 +1,10 @@
+using BlockchainDemo.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddTransient<IBlockchainService, BlockchainService>();
 
 var app = builder.Build();
 

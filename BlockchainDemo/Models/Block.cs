@@ -1,7 +1,6 @@
-﻿using System;
-using System.Security.Cryptography;
-using System.Text;
+using System;
 using System.Collections.Generic;
+using BlockchainDemo.Utilities;
 
 namespace BlockchainDemo.Models
 {
@@ -25,12 +24,15 @@ namespace BlockchainDemo.Models
 
 		public string CalculateHash()
 		{
-			using (SHA256 sha256 = SHA256.Create())
-			{
-				var rawData = $"{Index}{TimeStamp}{PreviousHash}{Nonce}{string.Join("", Transactions)}";
-				var bytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(rawData));
-				return Convert.ToHexString(bytes);
-			}
+			var input = new HashInputBuilder()
+				.Append(Index)
+				.Append(TimeStamp)
+				.Append(PreviousHash)
+				.Append(Nonce)
+				.AppendItems(Transactions)
+				.Build();
+
+			return CryptoHelper.ComputeSha256Hash(input);
 		}
 
 		public void MineBlock(int difficulty)

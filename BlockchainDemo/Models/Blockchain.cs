@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -17,7 +17,7 @@ namespace BlockchainDemo.Models
 			PendingTransactions = new List<Transaction>();
 		}
 
-		private Block CreateGenesisBlock()
+		private static Block CreateGenesisBlock()
 		{
 			return new Block(0, DateTime.Now, new List<Transaction>(), "0");
 		}
@@ -40,7 +40,7 @@ namespace BlockchainDemo.Models
 			Chain.Add(block);
 
 			PendingTransactions.Clear();
-			PendingTransactions.Add(new Transaction(null, minerAddress, MiningReward));
+			PendingTransactions.Add(Transaction.CreateReward(minerAddress, MiningReward));
 		}
 
 		public void CreateTransaction(Transaction transaction)
