@@ -16,6 +16,15 @@ namespace BlockchainDemo.Models
 
 		public Block(int index, DateTime timeStamp, IList<Transaction> transactions, string previousHash)
 		{
+			if (index < 0)
+				throw new ArgumentOutOfRangeException(nameof(index), index, "Block index cannot be negative.");
+
+			if (transactions == null)
+				throw new ArgumentNullException(nameof(transactions));
+
+			if (string.IsNullOrEmpty(previousHash))
+				throw new ArgumentException("Previous hash cannot be null or empty.", nameof(previousHash));
+
 			Index = index;
 			TimeStamp = timeStamp;
 			Transactions = transactions;
@@ -35,6 +44,9 @@ namespace BlockchainDemo.Models
 
 		public void MineBlock(int difficulty)
 		{
+			if (difficulty <= 0)
+				throw new ArgumentOutOfRangeException(nameof(difficulty), difficulty, "Mining difficulty must be a positive integer.");
+
 			string target = new string('0', difficulty);
 
 			while (!Hash.StartsWith(target))

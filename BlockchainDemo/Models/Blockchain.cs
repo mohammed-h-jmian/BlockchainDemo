@@ -24,11 +24,17 @@ namespace BlockchainDemo.Models
 
 		public Block GetLatestBlock()
 		{
+			if (Chain == null || Chain.Count == 0)
+				throw new InvalidOperationException("Blockchain has no blocks. The chain may not have been initialized properly.");
+
 			return Chain.Last();
 		}
 
 		public void MinePendingTransactions(string minerAddress)
 		{
+			if (string.IsNullOrWhiteSpace(minerAddress))
+				throw new ArgumentException("Miner address cannot be null or empty.", nameof(minerAddress));
+
 			var block = new Block(
 				Chain.Count,
 				DateTime.Now,
@@ -45,21 +51,31 @@ namespace BlockchainDemo.Models
 
 		public void CreateTransaction(Transaction transaction)
 		{
+			if (transaction == null)
+				throw new ArgumentNullException(nameof(transaction));
+
 			PendingTransactions.Add(transaction);
 		}
 
 		public bool IsChainValid()
 		{
+			if (Chain == null || Chain.Count == 0)
+				throw new InvalidOperationException("Blockchain has no blocks. The chain may not have been initialized properly.");
+
 			for (int i = 1; i < Chain.Count; i++)
 			{
 				var currentBlock = Chain[i];
 				var previousBlock = Chain[i - 1];
 
 				if (currentBlock.Hash != currentBlock.CalculateHash())
-					return false;
+					throw new InvalidOperationException(
+						$"Block #{currentBlock.Index} has been tampered with. " +
+						$"Stored hash does not match the computed hash.");
 
 				if (currentBlock.PreviousHash != previousBlock.Hash)
-					return false;
+					throw new InvalidOperationException(
+						$"Block #{currentBlock.Index} has a broken link. " +
+						$"Its PreviousHash does not match the hash of Block #{previousBlock.Index}.");
 			}
 
 			return true;
