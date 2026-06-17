@@ -1,12 +1,20 @@
-﻿namespace BlockchainDemo.Models
+using System.ComponentModel.DataAnnotations;
+
+namespace BlockchainDemo.Models
 {
 	public class Transaction
 	{
-		public string FromAddress { get; set; }
+		[StringLength(128)]
+		public string? FromAddress { get; set; }
+
+		[Required]
+		[StringLength(128)]
 		public string ToAddress { get; set; }
+
+		[Range(0.0001, (double)decimal.MaxValue)]
 		public decimal Amount { get; set; }
 
-		public Transaction(string from, string to, decimal amount)
+		public Transaction(string? from, string to, decimal amount)
 		{
 			FromAddress = from;
 			ToAddress = to;

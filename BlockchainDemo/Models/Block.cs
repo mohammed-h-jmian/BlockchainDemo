@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 using System.Security.Cryptography;
 using System.Text;
 using System.Collections.Generic;
+using System.Threading;
 
 namespace BlockchainDemo.Models
 {
@@ -11,7 +12,7 @@ namespace BlockchainDemo.Models
 		public DateTime TimeStamp { get; set; }
 		public IList<Transaction> Transactions { get; set; }
 		public string PreviousHash { get; set; }
-		public string Hash { get; set; }
+		public string Hash { get; private set; }
 		public long Nonce { get; set; }
 
 		public Block(int index, DateTime timeStamp, IList<Transaction> transactions, string previousHash)
@@ -33,17 +34,16 @@ namespace BlockchainDemo.Models
 			}
 		}
 
-		public void MineBlock(int difficulty)
+		public void MineBlock(int difficulty, CancellationToken cancellationToken = default)
 		{
 			string target = new string('0', difficulty);
 
 			while (!Hash.StartsWith(target))
 			{
+				cancellationToken.ThrowIfCancellationRequested();
 				Nonce++;
 				Hash = CalculateHash();
 			}
-
-			Console.WriteLine($"Block mined: {Hash}");
 		}
 	}
 }
